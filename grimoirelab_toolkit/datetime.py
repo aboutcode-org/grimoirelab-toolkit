@@ -157,7 +157,7 @@ def str_to_datetime(ts):
 
         return dt
 
-    except ValueError as e:
+    except (ValueError, OverflowError):
         raise InvalidDateError(date=str(ts))
 
 

@@ -193,6 +193,12 @@ class TestStrToDatetime(unittest.TestCase):
         self.assertRaises(InvalidDateError, str_to_datetime, '2001-13-01')
         self.assertRaises(InvalidDateError, str_to_datetime, '2001-04-31')
 
+    def test_out_of_range_number(self):
+        """Check whether a number too large for a date raises InvalidDateError."""
+
+        self.assertRaises(InvalidDateError, str_to_datetime, '99999999999999999999')
+        self.assertRaises(InvalidDateError, str_to_datetime, '1' * 30)
+
     def test_invalid_format(self):
         """Check whether it fails with invalid formats."""
 
